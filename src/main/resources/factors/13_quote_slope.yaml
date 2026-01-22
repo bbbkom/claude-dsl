@@ -1,0 +1,26 @@
+name: quote_slope
+description: Linear regression slope of bid-ask midpoint over time window
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: bidPrices,askPrices
+
+window:
+  type: SLIDING
+  size: PT3M
+  slide: PT30S
+  trigger:
+    type: TIME_BASED
+    interval: PT30S
+
+symbolScope:
+  type: SINGLE
+
+expression: "LINREG_SLOPE(($bid1 + $ask1) / 2, $timestamp)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  description: Indicates short-term price trend direction

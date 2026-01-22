@@ -1,0 +1,29 @@
+name: pair_correlation
+description: Rolling correlation between two symbols for pair trading
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: lastPrice
+
+window:
+  type: SLIDING
+  size: PT30M
+  slide: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT5M
+
+symbolScope:
+  type: PAIR
+  symbols: [SYMBOL_A, SYMBOL_B]
+
+expression: "CORRELATION($lastPrice[SYMBOL_A], $lastPrice[SYMBOL_B])"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  symbol_pair: [AAPL, MSFT]
+  min_correlation: 0.7
+  strategy: pairs_trading

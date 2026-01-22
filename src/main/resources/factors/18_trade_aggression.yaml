@@ -1,0 +1,28 @@
+name: trade_aggression_index
+description: Measures how aggressive trades are (distance from mid-price)
+type: TRADE_BASED
+
+dataSources:
+  - name: trade
+    type: TRADE
+    field: price
+  - name: snapshot
+    type: SNAPSHOT
+    field: bidPrices,askPrices
+
+window:
+  type: TUMBLING
+  size: PT2M
+  trigger:
+    type: TIME_BASED
+    interval: PT30S
+
+symbolScope:
+  type: SINGLE
+
+expression: "AVG(($tradePrice - ($bid1 + $ask1)/2) / ($ask1 - $bid1))"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  description: Positive means aggressive buying, negative means aggressive selling

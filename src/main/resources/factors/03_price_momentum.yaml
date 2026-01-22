@@ -1,0 +1,26 @@
+name: price_momentum_5m
+description: Price momentum over 5 minutes
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: lastPrice
+
+window:
+  type: SLIDING
+  size: PT5M
+  slide: PT1M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "($lastPrice - $lastPrice_5m_ago) / $lastPrice_5m_ago"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  lookback_minutes: 5

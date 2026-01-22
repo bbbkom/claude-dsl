@@ -1,0 +1,25 @@
+name: price_range_ratio
+description: High-Low range as percentage of open price
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: highPrice,lowPrice,openPrice
+
+window:
+  type: TUMBLING
+  size: PT15M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "($highPrice - $lowPrice) / $openPrice"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  unit: percentage

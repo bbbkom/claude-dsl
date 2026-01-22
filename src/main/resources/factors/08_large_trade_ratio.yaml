@@ -1,0 +1,26 @@
+name: large_trade_ratio
+description: Ratio of large trades (> threshold) to total trade volume
+type: TRADE_BASED
+
+dataSources:
+  - name: trade
+    type: TRADE
+    field: volume,amount
+
+window:
+  type: TUMBLING
+  size: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "SUM($tradeVolume WHERE $tradeVolume > $threshold) / SUM($tradeVolume)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  threshold: 10000
+  description: Indicates institutional trading activity

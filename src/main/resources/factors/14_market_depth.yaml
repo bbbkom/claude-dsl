@@ -1,0 +1,25 @@
+name: market_depth_imbalance
+description: Weighted average of order book depth imbalance across 5 levels
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: bidVolumes,askVolumes
+
+window:
+  type: TUMBLING
+  size: PT1M
+  trigger:
+    type: EVENT_BASED
+
+symbolScope:
+  type: SINGLE
+
+expression: "WEIGHTED_SUM((bidVolumes[i] - askVolumes[i]) / (bidVolumes[i] + askVolumes[i]), weights[i])"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  levels: 5
+  weights: [0.5, 0.25, 0.15, 0.07, 0.03]

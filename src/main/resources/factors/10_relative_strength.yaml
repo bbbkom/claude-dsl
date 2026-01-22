@@ -1,0 +1,28 @@
+name: relative_strength_index
+description: RSI indicator over 14 periods
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: lastPrice
+
+window:
+  type: SLIDING
+  size: PT14M
+  slide: PT1M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "100 - (100 / (1 + (AVG($gains) / AVG($losses))))"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  period: 14
+  overbought: 70
+  oversold: 30

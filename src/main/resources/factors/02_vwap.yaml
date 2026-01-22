@@ -1,0 +1,25 @@
+name: vwap
+description: Volume Weighted Average Price
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: turnover,volume
+
+window:
+  type: TUMBLING
+  size: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "$turnover / $volume"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  precision: 2

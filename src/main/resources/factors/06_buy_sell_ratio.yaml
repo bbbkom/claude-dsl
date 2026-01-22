@@ -1,0 +1,25 @@
+name: buy_sell_ratio
+description: Ratio of buy volume to sell volume from trades
+type: TRADE_BASED
+
+dataSources:
+  - name: trade
+    type: TRADE
+    field: volume,direction
+
+window:
+  type: TUMBLING
+  size: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "SUM($tradeVolume WHERE direction=BUY) / SUM($tradeVolume WHERE direction=SELL)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  min_trades: 10

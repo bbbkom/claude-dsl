@@ -1,0 +1,25 @@
+name: order_cancellation_ratio
+description: Ratio of cancelled orders to total orders
+type: ORDER_BASED
+
+dataSources:
+  - name: order
+    type: ORDER
+    field: status
+
+window:
+  type: TUMBLING
+  size: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "COUNT($order WHERE status=CANCELLED) / COUNT($order)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  description: High ratio may indicate spoofing or market uncertainty

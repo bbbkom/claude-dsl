@@ -1,0 +1,28 @@
+name: volume_shock
+description: Current volume compared to historical average (z-score)
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: volume
+
+window:
+  type: SLIDING
+  size: PT1H
+  slide: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT5M
+
+symbolScope:
+  type: SINGLE
+
+expression: "($volume - AVG($volume_1h)) / STDDEV($volume_1h)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  lookback_period: 1h
+  threshold: 2.0
+  description: Values > 2 indicate unusual volume

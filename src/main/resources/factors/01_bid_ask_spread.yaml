@@ -1,0 +1,24 @@
+name: bid_ask_spread
+description: Bid-Ask spread as percentage of mid price
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: ALL
+
+window:
+  type: TUMBLING
+  size: PT1M
+  trigger:
+    type: EVENT_BASED
+
+symbolScope:
+  type: SINGLE
+
+expression: "($ask1 - $bid1) / (($ask1 + $bid1) / 2)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  unit: percentage

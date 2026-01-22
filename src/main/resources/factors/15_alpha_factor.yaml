@@ -1,0 +1,33 @@
+name: alpha_reversal
+description: Mean reversion alpha factor based on short-term price deviation
+type: COMPOSITE
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: lastPrice
+  - name: vwap_factor
+    type: FACTOR
+    field: vwap
+
+dependencies:
+  - vwap
+
+window:
+  type: SLIDING
+  size: PT10M
+  slide: PT1M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "($factor(vwap) - $lastPrice) / $factor(vwap)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  strategy: mean_reversion
+  threshold: 0.02

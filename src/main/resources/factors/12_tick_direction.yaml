@@ -1,0 +1,24 @@
+name: tick_direction_ratio
+description: Ratio of upticks to total ticks in recent trades
+type: TRADE_BASED
+
+dataSources:
+  - name: trade
+    type: TRADE
+    field: price
+
+window:
+  type: TICK_COUNT
+  tickCount: 100
+  trigger:
+    type: EVENT_BASED
+
+symbolScope:
+  type: SINGLE
+
+expression: "COUNT($tradePrice > LAG($tradePrice)) / COUNT($trade)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  tick_window: 100

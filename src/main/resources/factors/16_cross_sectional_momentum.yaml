@@ -1,0 +1,46 @@
+name: cross_sectional_momentum
+description: |
+  Cross-sectional momentum ranking factor.
+  Ranks all symbols in the sector by their intraday price momentum.
+  Momentum = (lastPrice - openPrice) / openPrice
+  Uses descending rank: higher momentum = rank 1 (best)
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    fields:
+      - lastPrice
+      - openPrice
+
+window:
+  type: TUMBLING
+  size: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: CROSS_SECTIONAL
+  symbolGroup: TECH_SECTOR
+
+# RANK function ranks symbols by the inner expression value
+# Descending order by default: highest value = rank 1
+expression: "RANK(($lastPrice - $openPrice) / $openPrice)"
+
+outputType: CROSS_SECTIONAL
+
+# Output includes:
+# - rawValue: the calculated momentum value
+# - rank: integer ranking among all symbols (1 = best)
+# - percentile: 0-1 value (1 = best)
+# - normalizedRank: 0-1 value (0 = best)
+# - totalSymbols: total number of symbols in ranking
+
+parameters:
+  # Supported aggregate functions:
+  # - RANK: integer ranking (default descending)
+  # - ZSCORE: standardized z-score
+  # - PERCENTILE: percentile ranking (0-1)
+  aggregateFunction: RANK
+  ascending: false  # higher value = rank 1

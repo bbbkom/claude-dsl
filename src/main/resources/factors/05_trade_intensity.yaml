@@ -1,0 +1,25 @@
+name: trade_intensity
+description: Number of trades per minute
+type: TRADE_BASED
+
+dataSources:
+  - name: trade
+    type: TRADE
+    field: ALL
+
+window:
+  type: TUMBLING
+  size: PT1M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "COUNT($trade)"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  aggregation: count

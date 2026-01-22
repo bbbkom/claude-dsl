@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn test:*)",
+      "Bash(mvn compile:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: Financial Factor DSL with cross-sectional RANK support\n\nFeatures:\n- DSL-based factor definition using YAML\n- Support for Snapshot, Trade, Order data types\n- Factor dependency resolution with topological sort\n- Time window management \\(tumbling, sliding, tick-count\\)\n- Cross-sectional analysis with RANK, ZSCORE, PERCENTILE functions\n- Multi-symbol factor support\n- 20 example factors\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  }
+}

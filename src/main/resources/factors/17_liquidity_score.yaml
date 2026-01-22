@@ -1,0 +1,32 @@
+name: liquidity_score
+description: Composite liquidity score based on volume, spread, and depth
+type: COMPOSITE
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: ALL
+
+dependencies:
+  - bid_ask_spread
+  - trade_intensity
+
+window:
+  type: TUMBLING
+  size: PT5M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "0.4 * NORMALIZE($volume) + 0.3 * (1 - NORMALIZE($factor(bid_ask_spread))) + 0.3 * NORMALIZE($factor(trade_intensity))"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  weights:
+    volume: 0.4
+    spread: 0.3
+    intensity: 0.3

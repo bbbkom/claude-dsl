@@ -1,0 +1,27 @@
+name: realized_volatility_10m
+description: Realized volatility over 10 minutes using log returns
+type: SNAPSHOT_BASED
+
+dataSources:
+  - name: snapshot
+    type: SNAPSHOT
+    field: lastPrice
+
+window:
+  type: SLIDING
+  size: PT10M
+  slide: PT1M
+  trigger:
+    type: TIME_BASED
+    interval: PT1M
+
+symbolScope:
+  type: SINGLE
+
+expression: "STDDEV(LOG($lastPrice / LAG($lastPrice)))"
+
+outputType: SINGLE_VALUE
+
+parameters:
+  annualization_factor: 252
+  unit: daily
